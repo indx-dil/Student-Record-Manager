@@ -3,6 +3,7 @@ const DB_NAME = "studentDB";
 const STORE = "students";
 let db;
 
+
 function openDB() {
   return new Promise((resolve, reject) => {
     const req = indexedDB.open(DB_NAME, 2);
@@ -16,6 +17,7 @@ function openDB() {
     req.onerror = () => reject(req.error);
   });
 }
+
 
 function tx(mode) {
   return db.transaction(STORE, mode).objectStore(STORE);
@@ -35,6 +37,7 @@ const removeStudent = (id) => wrap(tx("readwrite").delete(id));
 // ===== UI =====
 const $ = (id) => document.getElementById(id);
 const form = $("studentForm");
+
 
 // Ye naam HTML ke input/select ke id se bilkul same hone chahiye
 const fields = ["Enrollment", "name", "GR", "course", "Subject", "Assignment"];
@@ -95,6 +98,7 @@ function render() {
     )
     .join("");
 
+  
   const empty = $("empty");
   empty.hidden = list.length > 0;
   empty.textContent = students.length
@@ -179,3 +183,4 @@ openDB().then((database) => {
   db = database;
   load();
 });
+
