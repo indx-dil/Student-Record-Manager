@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Record Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Student Record Manager</h1>
+    <p id="count">0 students</p>
+  </header>
+
+  <main class="layout">
+    <!-- Add / Edit form -->
+    <section class="panel">
+      <h2 id="formTitle">Add student</h2>
+      <form id="studentForm" novalidate>
+        <label>Enrollment number
+          <input id="Enrollment" required placeholder="e.g. 101">
+        </label>
+        <label>Full name
+          <input id="name" required placeholder="e.g. Riya Patel">
+        </label>
+        <label>GR No
+          <input id="GR" required placeholder="e.g. 674567">
+        </label>
+        <label>Course
+          <select id="course" required>
+            <option value="">Select course</option>
+            <option>BCA</option>
+            <option>BBA</option>
+            <option>B.Com</option>
+            <option>B.Sc</option>
+            <option>B.Tech</option>
+          </select>
+        </label>
+        <label>Subject
+          <select id="Subject" required>
+            <option value="">Select course first</option>
+          </select>
+        </label>
+        <label>Assignment
+          <select id="Assignment" required>
+            <option value="">Select</option>
+            <option>submit</option>
+            <option>No submit</option>
+            <option>All submited</option>
+          </select>
+        </label>
+        <p id="error" class="error" role="alert"></p>
+        <div class="actions">
+          <button type="submit" id="saveBtn" class="primary">Add student</button>
+          <button type="button" id="cancelBtn" class="ghost" hidden>Cancel edit</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Table -->
+    <section class="panel">
+      <div class="bar">
+        <h2>All students</h2>
+        <input id="search" type="search" placeholder="Search by name, enrollment, GR…">
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Enrollment</th><th>Name</th><th>GR No</th><th>Course</th><th>Subject</th><th>Assignment</th><th></th></tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+        <p id="empty" class="empty" hidden></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
