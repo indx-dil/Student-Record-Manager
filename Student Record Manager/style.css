@@ -8,6 +8,7 @@
   --danger: #c4372f;
 }
 
+
 * { box-sizing: border-box; }
 
 body {
@@ -17,6 +18,7 @@ body {
   font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
   line-height: 1.5;
 }
+
 
 .top {
   background: var(--ink);
@@ -38,6 +40,7 @@ body {
   padding: 24px clamp(16px, 4vw, 48px);
   align-items: start;
 }
+
 
 .panel {
   background: var(--paper);
@@ -87,6 +90,7 @@ th, td { text-align: left; padding: 11px 10px; border-bottom: 1px solid var(--li
 th { color: var(--muted); font-weight: 600; font-size: .85rem; }
 tbody tr:hover { background: #f6f8fc; }
 td:last-child { white-space: nowrap; text-align: right; }
+
 
 .row-btn { padding: 5px 10px; font-size: .85rem; background: transparent; border-color: var(--line); color: var(--ink); }
 .row-btn.del { color: var(--danger); }
